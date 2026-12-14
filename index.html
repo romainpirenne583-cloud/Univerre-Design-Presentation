@@ -57,6 +57,22 @@ body{font-family:var(--body);color:var(--paper);-webkit-font-smoothing:antialias
 .fd{opacity:0}
 .slide.active .fd{animation:fdin .8s ease forwards;animation-delay:var(--ddel,.9s)}
 @keyframes fdin{to{opacity:1}}
+.pop{opacity:0;transform:scale(.3);transform-box:fill-box;transform-origin:center}
+.slide.active .pop{animation:pop .55s cubic-bezier(.3,1.4,.5,1) forwards;animation-delay:var(--ddel,.9s)}
+@keyframes pop{to{opacity:1;transform:scale(1)}}
+.flowdot{fill:var(--accent);opacity:0;animation:flowdot 7s ease-in-out 2.6s infinite}
+@keyframes flowdot{
+  0%{transform:translateX(0);opacity:0}
+  8%{opacity:1}
+  22%{transform:translateX(0)}
+  32%{transform:translateX(210px)}
+  47%{transform:translateX(210px)}
+  57%{transform:translateX(420px)}
+  72%{transform:translateX(420px)}
+  84%{transform:translateX(610px);opacity:1}
+  96%{opacity:0}
+  100%{transform:translateX(610px);opacity:0}
+}
 svg text{font-family:var(--body)}
 .svglabel{fill:var(--dim);font-size:17px;letter-spacing:.08em}
 .svgaccent{fill:var(--accent);font-size:17px;letter-spacing:.1em;font-weight:600}
@@ -379,17 +395,24 @@ svg text{font-family:var(--body)}
       <path class="ink ink2 d" pathLength="1" d="M250 60 H420 V150 H250 Z" style="--ddel:.8s"/>
       <path class="ink ink2 d" pathLength="1" d="M460 60 H630 V150 H460 Z" style="--ddel:1.1s"/>
       <path class="ink acc d" pathLength="1" d="M670 60 H800 V150 H670 Z" style="--ddel:1.4s"/>
+      <!-- pastilles numérotées -->
+      <g class="pop" style="--ddel:.9s"><circle cx="125" cy="40" r="13" fill="none" stroke="var(--accent)" stroke-width="1.6"/><text class="svgaccent" x="125" y="45" text-anchor="middle">1</text></g>
+      <g class="pop" style="--ddel:1.1s"><circle cx="335" cy="40" r="13" fill="none" stroke="var(--accent)" stroke-width="1.6"/><text class="svgaccent" x="335" y="45" text-anchor="middle">2</text></g>
+      <g class="pop" style="--ddel:1.4s"><circle cx="545" cy="40" r="13" fill="none" stroke="var(--accent)" stroke-width="1.6"/><text class="svgaccent" x="545" y="45" text-anchor="middle">3</text></g>
+      <g class="pop" style="--ddel:1.7s"><circle cx="735" cy="40" r="13" fill="none" stroke="var(--accent)" stroke-width="1.6"/><text class="svgaccent" x="735" y="45" text-anchor="middle">4</text></g>
       <text class="svgbig fd" x="125" y="100" text-anchor="middle" style="--ddel:.9s">Devis</text>
       <text class="svgbig fd" x="335" y="100" text-anchor="middle" style="--ddel:1.1s">Mesures</text>
-      <text class="svgbig fd" x="545" y="100" text-anchor="middle" style="--ddel:1.4s">Atelier</text>
+      <text class="svgbig fd" x="545" y="100" text-anchor="middle" style="--ddel:1.4s">Commande</text>
       <text class="svgbig fd" x="735" y="100" text-anchor="middle" style="--ddel:1.7s">Pose</text>
       <path class="ink inkf d" pathLength="1" d="M214 105 H246 M240 99 L248 105 L240 111" style="--ddel:1s"/>
       <path class="ink inkf d" pathLength="1" d="M424 105 H456 M450 99 L458 105 L450 111" style="--ddel:1.3s"/>
       <path class="ink inkf d" pathLength="1" d="M634 105 H666 M660 99 L668 105 L660 111" style="--ddel:1.6s"/>
-      <text class="svglabel fd" x="125" y="132" text-anchor="middle" style="--ddel:1s">client</text>
+      <text class="svglabel fd" x="125" y="132" text-anchor="middle" style="--ddel:1s">du client</text>
       <text class="svglabel fd" x="335" y="132" text-anchor="middle" style="--ddel:1.2s">sur place</text>
-      <text class="svglabel fd" x="545" y="132" text-anchor="middle" style="--ddel:1.5s">découpe</text>
-      <text class="svglabel fd" x="735" y="132" text-anchor="middle" style="--ddel:1.8s">finitions</text>
+      <text class="svglabel fd" x="545" y="132" text-anchor="middle" style="--ddel:1.5s">réception matériaux</text>
+      <text class="svglabel fd" x="735" y="132" text-anchor="middle" style="--ddel:1.8s">vitres + finitions</text>
+      <!-- point qui parcourt le circuit -->
+      <circle class="flowdot" cx="125" cy="105" r="4"/>
       <!-- plan d'implantation -->
       <path class="ink inkf d" pathLength="1" d="M40 230 H800" stroke-dasharray="0" style="--ddel:1.9s"/>
       <path class="ink d" pathLength="1" d="M80 270 H320 V350 H80 Z" style="--ddel:2s"/>
@@ -595,7 +618,7 @@ svg text{font-family:var(--body)}
   }
 
   function resetReveals(slide){
-    slide.querySelectorAll('.rv, .d, .fd').forEach(function(el){
+    slide.querySelectorAll('.rv, .d, .fd, .pop').forEach(function(el){
       el.style.animation = 'none';
       void el.offsetWidth;
       el.style.animation = '';
